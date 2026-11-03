@@ -119,8 +119,8 @@ export const VideoContent = as<'div', VideoContentProps>(
     };
 
     useEffect(() => {
-      if (autoPlay && gifvAutoPlay) loadSrc();
-    }, [autoPlay, gifvAutoPlay, loadSrc]);
+      if (autoPlay && gifvAutoPlay && !markedAsSpoiler) loadSrc();
+    }, [autoPlay, gifvAutoPlay, markedAsSpoiler, loadSrc]);
 
     useEffect(() => {
       if (srcState.status === AsyncStatus.Idle && !gifvAutoPlay && hideControls && hovered)
