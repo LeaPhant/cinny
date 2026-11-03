@@ -56,8 +56,6 @@ type VideoContentProps = {
   loop?: boolean;
   markedAsSpoiler?: boolean;
   spoilerReason?: string;
-  hideControls?: boolean;
-  loop?: boolean;
   muted?: boolean;
   renderThumbnail?: () => ReactNode;
   renderVideo: (props: RenderVideoProps) => ReactNode;

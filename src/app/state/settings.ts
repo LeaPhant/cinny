@@ -43,6 +43,7 @@ export interface Settings {
   doubleClickEditReply: boolean;
   showHiddenEvents: boolean;
   legacyUsernameColor: boolean;
+  blockedMediaUsers: string[];
 
   showNotifications: boolean;
   isNotificationSounds: boolean;
@@ -80,6 +81,7 @@ const defaultSettings: Settings = {
   doubleClickEditReply: false,
   showHiddenEvents: false,
   legacyUsernameColor: false,
+  blockedMediaUsers: [],
 
   showNotifications: true,
   isNotificationSounds: true,

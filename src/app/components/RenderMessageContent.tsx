@@ -38,6 +38,7 @@ type RenderMessageContentProps = {
   ts: number;
   edited?: boolean;
   getContent: <T>() => T;
+  blockedMediaUser?: boolean;
   mediaAutoLoad?: boolean;
   urlPreview?: boolean;
   highlightRegex?: RegExp;
@@ -51,6 +52,7 @@ export function RenderMessageContent({
   ts,
   edited,
   getContent,
+  blockedMediaUser,
   mediaAutoLoad,
   urlPreview,
   highlightRegex,
@@ -197,6 +199,7 @@ export function RenderMessageContent({
             />
           )}
           outlined={outlineAttachment}
+          blockedMediaUser={blockedMediaUser}
         />
         {renderCaption()}
       </>
@@ -242,6 +245,7 @@ export function RenderMessageContent({
             />
           )}
           outlined={outlineAttachment}
+          blockedMediaUser={blockedMediaUser}
         />
         {renderCaption()}
       </>

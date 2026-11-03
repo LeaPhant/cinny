@@ -45,6 +45,8 @@ import { useTimeoutToggle } from '../../hooks/useTimeoutToggle';
 import { useIgnoredUsers } from '../../hooks/useIgnoredUsers';
 import { CutoutCard } from '../cutout-card';
 import { SettingTile } from '../setting-tile';
+import { useSetting } from '../../state/hooks/settings';
+import { settingsAtom } from '../../state/settings';
 
 export function ServerChip({ server }: { server: string }) {
   const mx = useMatrixClient();
@@ -446,6 +448,9 @@ export function OptionsChip({ userId }: { userId: string }) {
   const mx = useMatrixClient();
   const [cords, setCords] = useState<RectCords>();
 
+  const [blockedMediaUsers, setBlockedMediaUsers] = useSetting(settingsAtom, 'blockedMediaUsers');
+  const blockedMedia = blockedMediaUsers.includes(userId);
+
   const open: MouseEventHandler<HTMLButtonElement> = (evt) => {
     setCords(evt.currentTarget.getBoundingClientRect());
   };
@@ -502,6 +507,23 @@ export function OptionsChip({ userId }: { userId: string }) {
                 disabled={ignoring}
               >
                 <Text size="B300">{ignored ? 'Unblock User' : 'Block User'}</Text>
+              </MenuItem>
+              <MenuItem
+                variant="Critical"
+                fill="None"
+                size="300"
+                radii="300"
+                onClick={() => {
+                  setBlockedMediaUsers(
+                    blockedMedia
+                      ? blockedMediaUsers.filter((u) => u !== userId)
+                      : [...blockedMediaUsers, userId]
+                  );
+                  close();
+                }}
+                before={<Icon size="50" src={Icons.Attachment} />}
+              >
+                <Text size="B300">{blockedMedia ? 'Unblock Media' : 'Block Media'}</Text>
               </MenuItem>
             </div>
           </Menu>

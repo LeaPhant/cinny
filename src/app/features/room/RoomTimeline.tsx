@@ -435,6 +435,7 @@ export function RoomTimeline({ room, eventId, roomInputRef, editor }: RoomTimeli
   const useAuthentication = useMediaAuthentication();
   const [hideActivity] = useSetting(settingsAtom, 'hideActivity');
   const [messageLayout] = useSetting(settingsAtom, 'messageLayout');
+  const [blockedMediaUsers] = useSetting(settingsAtom, 'blockedMediaUsers');
   const [messageSpacing] = useSetting(settingsAtom, 'messageSpacing');
   const [legacyUsernameColor] = useSetting(settingsAtom, 'legacyUsernameColor');
   const direct = useIsDirectRoom();
@@ -1105,6 +1106,7 @@ export function RoomTimeline({ room, eventId, roomInputRef, editor }: RoomTimeli
                 edited={!!editedEvent}
                 getContent={getContent}
                 mediaAutoLoad={mediaAutoLoad}
+                blockedMediaUser={blockedMediaUsers.includes(senderId)}
                 urlPreview={showUrlPreview}
                 htmlReactParserOptions={htmlReactParserOptions}
                 linkifyOpts={linkifyOpts}
